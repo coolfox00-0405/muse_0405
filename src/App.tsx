@@ -4,7 +4,12 @@ import { ActiveTab, DeckMode, TarotCard } from './types/reflection';
 import { FULL_TAROT_DECK, MAJOR_ARCANA_DECK, getCardById } from './data/cards';
 import { getUnbiasedRandomInt, shuffleUniqueSpread } from './utils/deckShuffle';
 import { useReflections } from './hooks/useReflections';
-import { DailyReadingEntry, MAX_DAILY_READINGS, useDailyReadings } from './hooks/useDailyReadings';
+import {
+  DailyMomentSlot,
+  DailyReadingEntry,
+  MAX_DAILY_READINGS,
+  useDailyReadings,
+} from './hooks/useDailyReadings';
 import { useReminderSettings } from './hooks/useReminderSettings';
 import { TodayView } from './components/TodayView';
 import { JournalView } from './components/JournalView';
@@ -68,7 +73,8 @@ export default function App() {
   const [encyclopediaOpen, setEncyclopediaOpen] = useState(false);
   const [encyclopediaCardId, setEncyclopediaCardId] = useState<string | null>(null);
   const [reminderModalOpen, setReminderModalOpen] = useState(false);
-  const [completionModalOpen, setCompletionModalOpen] = useState(false);
+  const [completionPopupSlot, setCompletionPopupSlot] =
+    useState<DailyMomentSlot | null>(null);
   const shuffleTimerRef = useRef<number | null>(null);
   const completionModalTimerRef = useRef<number | null>(null);
 
@@ -95,7 +101,7 @@ export default function App() {
   const handleOpenTodayFromReminder = useCallback(() => {
     setActiveTab('today');
     setEncyclopediaOpen(false);
-    setCompletionModalOpen(false);
+    setCompletionPopupSlot(null);
     setReminderModalOpen(false);
     if (typeof window !== 'undefined' && window.scrollY > 24) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -275,7 +281,7 @@ export default function App() {
       drawnHistoryRef.current[deckMode].add(card.id);
 
       if (next.length >= drawCount) {
-        const { reachedDailyCompletion } = recordCompletedReading({
+        const { popupToShow } = recordCompletedReading({
           sessionId: readingSessionId,
           cards: next,
           orientations: nextOrientations,
@@ -284,13 +290,13 @@ export default function App() {
         });
         setDrawPhase('revealed');
         scrollTarget();
-        if (reachedDailyCompletion) {
+        if (popupToShow) {
           if (completionModalTimerRef.current !== null) {
             window.clearTimeout(completionModalTimerRef.current);
           }
           completionModalTimerRef.current = window.setTimeout(() => {
-            markCompletionPopupShown();
-            setCompletionModalOpen(true);
+            markCompletionPopupShown(popupToShow);
+            setCompletionPopupSlot(popupToShow);
             completionModalTimerRef.current = null;
           }, 850);
         }
@@ -612,14 +618,18 @@ export default function App() {
       />
 
       <DailyCompletionModal
-        isOpen={completionModalOpen}
+        slot={completionPopupSlot}
         onClose={() => {
-          setCompletionModalOpen(false);
-          markCompletionPopupShown();
+          if (completionPopupSlot) {
+            markCompletionPopupShown(completionPopupSlot);
+          }
+          setCompletionPopupSlot(null);
         }}
         onOpenReminderSettings={() => {
-          setCompletionModalOpen(false);
-          markCompletionPopupShown();
+          if (completionPopupSlot) {
+            markCompletionPopupShown(completionPopupSlot);
+          }
+          setCompletionPopupSlot(null);
           setReminderModalOpen(true);
         }}
       />

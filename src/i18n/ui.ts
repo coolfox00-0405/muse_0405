@@ -136,6 +136,10 @@ export interface UIMessages {
     finishTodayButton: string;
     dailyLimitRevealedHint: string;
     completionPopupCloseAria: string;
+    morningPopupTitle: string;
+    morningPopupSubheading: string;
+    morningPopupBody: string;
+    morningPopupButton: string;
     completionPopupTitle: string;
     completionPopupSubheading: string;
     completionPopupBody: string;
@@ -622,10 +626,15 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       dailyLimitRevealedHint:
         '오늘의 두 번의 만남을 모두 마쳤어요. 기존 리딩 다시 보기와 인사이트 노트 작성은 언제든 가능합니다.',
       completionPopupCloseAria: '안내 닫기',
-      completionPopupTitle: '오늘의 만남을 마쳤어요',
+      morningPopupTitle: '오늘의 마음을 천천히 돌아봐요',
+      morningPopupSubheading: '오후에 다시 만나요',
+      morningPopupBody:
+        '지금의 마음을 잠시 간직해 두세요. 오후에는 또 다른 시선으로 오늘의 나를 만나보아요.',
+      morningPopupButton: '확인',
+      completionPopupTitle: '오늘의 마음을 천천히 돌아봐요',
       completionPopupSubheading: '하루 두 번, 나를 만나는 루틴',
       completionPopupBody:
-        '아침과 저녁, 나를 돌아보는 시간을 정해보세요.\n알림 기능을 활용하면 작은 성찰의 습관을 만드는 데 도움이 됩니다.',
+        '아침과 저녁, 나를 돌아보는 시간을 정해보세요. 알림 기능을 활용하면 작은 성찰의 습관을 만드는 데 도움이 됩니다.',
       completionPopupButton: '알림 설정하기',
       completionPopupFooter: '오늘은 여기까지 · 다음 리딩은 내일',
     },
@@ -1188,10 +1197,15 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       dailyLimitRevealedHint:
         'You have completed both encounters for today. Revisiting existing readings and writing Insight Notes remain open anytime.',
       completionPopupCloseAria: 'Close notice',
-      completionPopupTitle: 'Today’s encounters are complete',
+      morningPopupTitle: 'Take a quiet moment with today’s heart',
+      morningPopupSubheading: 'Let’s meet again this afternoon',
+      morningPopupBody:
+        'Hold onto what rose in you just now. Later today, we will meet you from another gentle angle.',
+      morningPopupButton: 'Confirm',
+      completionPopupTitle: 'Take a quiet moment with today’s heart',
       completionPopupSubheading: 'A twice-daily routine to meet yourself',
       completionPopupBody:
-        'Try setting aside quiet moments in the morning and evening to look inward.\nReminders can gently support building a small habit of reflection.',
+        'Try setting aside quiet moments in the morning and evening to look inward. Reminders can gently support building a small habit of reflection.',
       completionPopupButton: 'Set Reminders',
       completionPopupFooter: 'Enough for today · Next reading opens tomorrow',
     },
@@ -1758,10 +1772,15 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       dailyLimitRevealedHint:
         '今日の2回の出会いを終えました。既存のリーディングの見直しやインサイトノートの記入はいつでも可能です。',
       completionPopupCloseAria: '案内を閉じる',
-      completionPopupTitle: '今日の出会いを終えました',
+      morningPopupTitle: '今日の心をゆっくり見つめてみましょう',
+      morningPopupSubheading: 'また午後に会いましょう',
+      morningPopupBody:
+        'いま心に浮かんだ感覚をそっと留めておいてください。午後にはまた別の視点から、今日の自分に出会えます。',
+      morningPopupButton: '確認',
+      completionPopupTitle: '今日の心をゆっくり見つめてみましょう',
       completionPopupSubheading: '1日2回、自分と出会うルーティン',
       completionPopupBody:
-        '朝と夜、自分を見つめ直す時間を決めてみてください。\n通知機能を活用すると、小さな内省の習慣を育む助けになります。',
+        '朝と夜、自分を見つめ直す時間を決めてみてください。通知機能を活用すると、小さな内省の習慣を育む助けになります。',
       completionPopupButton: '通知を設定する',
       completionPopupFooter: '今日はここまで · 次のリーディングは明日',
     },

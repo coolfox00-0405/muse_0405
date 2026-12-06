@@ -20,19 +20,30 @@ export interface DailyReadingEntry {
 interface DailyRitualStore {
   date: string;
   entries: DailyReadingEntry[];
+  morningPopupShown?: boolean;
   completionPopupShown?: boolean;
 }
 
 function readDailyStore(): DailyRitualStore {
   const today = getLocalDateString();
   if (typeof window === 'undefined') {
-    return { date: today, entries: [], completionPopupShown: false };
+    return {
+      date: today,
+      entries: [],
+      morningPopupShown: false,
+      completionPopupShown: false,
+    };
   }
 
   try {
     const raw = window.localStorage.getItem(DAILY_STORAGE_KEY);
     if (!raw) {
-      return { date: today, entries: [], completionPopupShown: false };
+      return {
+        date: today,
+        entries: [],
+        morningPopupShown: false,
+        completionPopupShown: false,
+      };
     }
     const parsed = JSON.parse(raw) as Partial<DailyRitualStore>;
     if (
@@ -41,7 +52,12 @@ function readDailyStore(): DailyRitualStore {
       parsed.date !== today ||
       !Array.isArray(parsed.entries)
     ) {
-      return { date: today, entries: [], completionPopupShown: false };
+      return {
+        date: today,
+        entries: [],
+        morningPopupShown: false,
+        completionPopupShown: false,
+      };
     }
 
     const validEntries: DailyReadingEntry[] = parsed.entries
@@ -59,10 +75,16 @@ function readDailyStore(): DailyRitualStore {
     return {
       date: today,
       entries: validEntries,
+      morningPopupShown: Boolean(parsed.morningPopupShown),
       completionPopupShown: Boolean(parsed.completionPopupShown),
     };
   } catch {
-    return { date: today, entries: [], completionPopupShown: false };
+    return {
+      date: today,
+      entries: [],
+      morningPopupShown: false,
+      completionPopupShown: false,
+    };
   }
 }
 
@@ -86,6 +108,7 @@ export function useDailyReadings() {
     const fresh: DailyRitualStore = {
       date: today,
       entries: [],
+      morningPopupShown: false,
       completionPopupShown: false,
     };
     persistDailyStore(fresh);
@@ -103,6 +126,7 @@ export function useDailyReadings() {
         const fresh: DailyRitualStore = {
           date: today,
           entries: [],
+          morningPopupShown: false,
           completionPopupShown: false,
         };
         persistDailyStore(fresh);
@@ -121,13 +145,27 @@ export function useDailyReadings() {
     };
   }, []);
 
-  const markCompletionPopupShown = useCallback(() => {
+  const markCompletionPopupShown = useCallback((slot: DailyMomentSlot) => {
     const today = getLocalDateString();
     setStore((prev) => {
       const base =
         prev.date === today
           ? prev
-          : { date: today, entries: [], completionPopupShown: false };
+          : {
+              date: today,
+              entries: [],
+              morningPopupShown: false,
+              completionPopupShown: false,
+            };
+      if (slot === 'morning') {
+        if (base.morningPopupShown) return base;
+        const nextStore: DailyRitualStore = {
+          ...base,
+          morningPopupShown: true,
+        };
+        persistDailyStore(nextStore);
+        return nextStore;
+      }
       if (base.completionPopupShown) return base;
       const nextStore: DailyRitualStore = {
         ...base,
@@ -145,7 +183,7 @@ export function useDailyReadings() {
       orientations: ('upright' | 'reversed')[];
       deckMode: DeckMode;
       drawCount: 1 | 3;
-    }): { reachedDailyCompletion: boolean } => {
+    }): { popupToShow: DailyMomentSlot | null } => {
       const today = getLocalDateString();
       const latest = readDailyStore();
       const baseEntries = latest.date === today ? latest.entries : [];
@@ -154,7 +192,7 @@ export function useDailyReadings() {
         baseEntries.some((e) => e.sessionId === params.sessionId) ||
         baseEntries.length >= MAX_DAILY_READINGS
       ) {
-        return { reachedDailyCompletion: false };
+        return { popupToShow: null };
       }
 
       const slot: DailyMomentSlot =
@@ -170,18 +208,23 @@ export function useDailyReadings() {
       };
 
       const nextEntries = [...baseEntries, nextEntry];
-      const shouldNotifyCompletion =
-        nextEntries.length === MAX_DAILY_READINGS && !latest.completionPopupShown;
+      let popupToShow: DailyMomentSlot | null = null;
+      if (slot === 'morning' && !latest.morningPopupShown) {
+        popupToShow = 'morning';
+      } else if (slot === 'afternoon' && !latest.completionPopupShown) {
+        popupToShow = 'afternoon';
+      }
 
       const nextStore: DailyRitualStore = {
         date: today,
         entries: nextEntries,
+        morningPopupShown: latest.morningPopupShown,
         completionPopupShown: latest.completionPopupShown,
       };
       persistDailyStore(nextStore);
       setStore(nextStore);
 
-      return { reachedDailyCompletion: shouldNotifyCompletion };
+      return { popupToShow };
     },
     []
   );
