@@ -39,6 +39,7 @@ import {
   getLocalizedRecordQuestion,
 } from '../i18n/cardHelpers';
 import { resolveLocalizedAttemptItem } from '../utils/attemptGenerator';
+import { generateOverallSynthesis } from '../utils/readingSynthesis';
 
 const FREEFORM_DRAFT_KEY = 'lucida_draft_freeform_note';
 
@@ -582,26 +583,24 @@ export function JournalView({
       const c1 = getCardById(rec.spreadCards[1].cardId);
       const c2 = getCardById(rec.spreadCards[2].cardId);
       if (c0 && c1 && c2) {
-        const l0 = getLocalizedCard(c0, language, rec.spreadCards[0].orientation);
-        const l1 = getLocalizedCard(c1, language, rec.spreadCards[1].orientation);
-        const l2 = getLocalizedCard(c2, language, rec.spreadCards[2].orientation);
-        return t.today.synthesisThreeCard(
-          l0.displayName,
-          l0.keywords[0],
-          l1.displayName,
-          l1.keywords[0],
-          l2.displayName,
-          l2.keywords[0]
-        );
+        return generateOverallSynthesis({
+          cards: [c0, c1, c2],
+          orientations: [
+            rec.spreadCards[0].orientation,
+            rec.spreadCards[1].orientation,
+            rec.spreadCards[2].orientation,
+          ],
+          language,
+        });
       }
     }
     const card = rec.cardId !== 'freeform' ? getCardById(rec.cardId) : undefined;
     if (card) {
-      const loc = getLocalizedCard(card, language, rec.orientation ?? 'upright');
-      const kwJoined = loc.keywords.join(' · ');
-      return rec.orientation === 'reversed'
-        ? t.today.synthesisSingleReversed(loc.displayName, kwJoined)
-        : t.today.synthesisSingleUpright(loc.displayName, kwJoined);
+      return generateOverallSynthesis({
+        cards: [card],
+        orientations: [rec.orientation ?? 'upright'],
+        language,
+      });
     }
     return rec.overallMessage;
   };

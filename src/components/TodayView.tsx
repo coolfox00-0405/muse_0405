@@ -28,6 +28,7 @@ import { CardShuffleSpread, DrawPhase } from './CardShuffleSpread';
 import type { ReadingDrawCount } from '../App';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedCard } from '../i18n/cardHelpers';
+import { generateOverallSynthesis } from '../utils/readingSynthesis';
 
 const ONBOARDING_KEY = 'lucida_onboarding_dismissed';
 
@@ -175,44 +176,12 @@ export function TodayView({
     }));
   };
 
-  const computeOverallMessage = (): string => {
-    if (selectedCards.length > 1) {
-      const l0 = getLocalizedCard(
-        selectedCards[0],
-        language,
-        selectedOrientations[0] ?? 'upright'
-      );
-      const l1 = getLocalizedCard(
-        selectedCards[1] ?? selectedCards[0],
-        language,
-        selectedOrientations[1] ?? 'upright'
-      );
-      const l2 = getLocalizedCard(
-        selectedCards[2] ?? selectedCards[0],
-        language,
-        selectedOrientations[2] ?? 'upright'
-      );
-      return t.today.synthesisThreeCard(
-        l0.displayName,
-        l0.keywords[0],
-        l1.displayName,
-        l1.keywords[0],
-        l2.displayName,
-        l2.keywords[0]
-      );
-    }
-
-    const card = selectedCards[0];
-    if (!card) return '';
-    const orient = selectedOrientations[0] ?? 'upright';
-    const loc = getLocalizedCard(card, language, orient);
-    const joined = loc.keywords.join(' · ');
-    if (orient === 'reversed') {
-      return t.today.synthesisSingleReversed(loc.displayName, joined);
-    }
-
-    return t.today.synthesisSingleUpright(loc.displayName, joined);
-  };
+  const computeOverallMessage = (): string =>
+    generateOverallSynthesis({
+      cards: selectedCards,
+      orientations: selectedOrientations,
+      language,
+    });
 
   const overallSynthesisSnapshot = computeOverallMessage();
 
@@ -690,40 +659,12 @@ export function TodayView({
 
   const activeLoc = getLocalizedCard(activeCard, language, activeOrientation);
 
-  const getOverallSynthesisMessage = () => {
-    if (selectedCards.length > 1) {
-      const l0 = getLocalizedCard(
-        selectedCards[0],
-        language,
-        selectedOrientations[0] ?? 'upright'
-      );
-      const l1 = getLocalizedCard(
-        selectedCards[1] ?? selectedCards[0],
-        language,
-        selectedOrientations[1] ?? 'upright'
-      );
-      const l2 = getLocalizedCard(
-        selectedCards[2] ?? selectedCards[0],
-        language,
-        selectedOrientations[2] ?? 'upright'
-      );
-      return t.today.synthesisThreeCard(
-        l0.displayName,
-        l0.keywords[0],
-        l1.displayName,
-        l1.keywords[0],
-        l2.displayName,
-        l2.keywords[0]
-      );
-    }
-
-    const joined = activeLoc.keywords.join(' · ');
-    if (activeOrientation === 'reversed') {
-      return t.today.synthesisSingleReversed(activeLoc.displayName, joined);
-    }
-
-    return t.today.synthesisSingleUpright(activeLoc.displayName, joined);
-  };
+  const getOverallSynthesisMessage = () =>
+    generateOverallSynthesis({
+      cards: selectedCards,
+      orientations: selectedOrientations,
+      language,
+    });
 
   const resolvedNoteFeedbackText = noteFeedback
     ? noteFeedback.code === 'empty'

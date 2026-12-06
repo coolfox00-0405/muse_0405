@@ -481,7 +481,13 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  if (item.id === 'today') {
+                    handleLogoClick();
+                    return;
+                  }
+                  setActiveTab(item.id);
+                }}
                 aria-current={isActive ? 'page' : undefined}
                 className="flex flex-col items-center justify-center gap-1 min-h-[48px] px-1 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#777B61] cursor-pointer"
               >

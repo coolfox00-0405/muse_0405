@@ -97,16 +97,6 @@ export interface UIMessages {
     pastRecordButton: string;
     synthesisAria: string;
     synthesisHeading: string;
-    synthesisThreeCard: (
-      c1Name: string,
-      c1Kw: string,
-      c2Name: string,
-      c2Kw: string,
-      c3Name: string,
-      c3Kw: string
-    ) => string;
-    synthesisSingleReversed: (cardName: string, keywordsJoined: string) => string;
-    synthesisSingleUpright: (cardName: string, keywordsJoined: string) => string;
     nextActionsAria: string;
     newReadingButton: string;
     goHomeButton: string;
@@ -553,12 +543,6 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       pastRecordButton: '이전 기록 이어서 보기',
       synthesisAria: '리딩 종합 메시지',
       synthesisHeading: '리딩 종합 메시지',
-      synthesisThreeCard: (c1Name, c1Kw, c2Name, c2Kw, c3Name, c3Kw) =>
-        `지금의 마음을 비추는 「${c1Name}」(${c1Kw})에서 시작해, 「${c2Name}」(${c2Kw})의 시선으로 상황을 살피고, 「${c3Name}」(${c3Kw})가 건네는 작은 걸음으로 오늘의 호흡을 이어가는 흐름입니다. 세 장 중 지금 가장 시선이 머무는 카드의 질문부터 천천히 답해 보세요.`,
-      synthesisSingleReversed: (cardName, keywordsJoined) =>
-        `「${cardName}」 카드는 지금의 나에게 ‘${keywordsJoined}’이라는 주제를 평소와 조금 다른 각도에서 천천히 들여다보게 합니다. 서둘러 결론을 내리기보다 지금 내 마음에 조용히 걸리는 지점을 담담히 살펴보세요.`,
-      synthesisSingleUpright: (cardName, keywordsJoined) =>
-        `「${cardName}」 카드는 지금의 나에게 ‘${keywordsJoined}’의 시선을 조용히 비추고 있습니다. 모든 문장을 다 기억하려 하기보다, 지금 가장 마음에 남는 질문 하나만 가볍게 간직해 보세요.`,
       nextActionsAria: '리딩 다음 행동',
       newReadingButton: '새 리딩 시작',
       goHomeButton: '처음 화면으로',
@@ -1089,12 +1073,6 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       pastRecordButton: 'Revisit past note',
       synthesisAria: 'Overall Reflection',
       synthesisHeading: 'Overall Reflection',
-      synthesisThreeCard: (c1Name, c1Kw, c2Name, c2Kw, c3Name, c3Kw) =>
-        `This flow moves from ${c1Name} (${c1Kw}), reflecting where your heart stands now, through the perspective of ${c2Name} (${c2Kw}), toward a gentle step offered by ${c3Name} (${c3Kw}). Begin with whichever card's question lingers with you most.`,
-      synthesisSingleReversed: (cardName, keywordsJoined) =>
-        `${cardName} invites you to look at "${keywordsJoined}" from a quieter, less hurried angle than usual. Instead of rushing to conclude, notice softly where your thoughts hesitate or catch.`,
-      synthesisSingleUpright: (cardName, keywordsJoined) =>
-        `${cardName} gently shines a light on "${keywordsJoined}" for you today. There is no need to hold onto every word—simply carry the one question that speaks closest to you.`,
       nextActionsAria: 'Next steps for your reading',
       newReadingButton: 'New Reading',
       goHomeButton: 'Home',
@@ -1629,12 +1607,6 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       pastRecordButton: '過去の記録を見る',
       synthesisAria: 'リーディング全体のまとめ',
       synthesisHeading: 'リーディングのまとめ',
-      synthesisThreeCard: (c1Name, c1Kw, c2Name, c2Kw, c3Name, c3Kw) =>
-        `今の心を映す「${c1Name}」（${c1Kw}）から始まり、「${c2Name}」（${c2Kw}）の視点で状況を見つめ、「${c3Name}」（${c3Kw}）がそっと示す小さな一歩へと続く流れです。3枚の中で今いちばん心に留まるカードの問いから、ゆっくり向き合ってみてください。`,
-      synthesisSingleReversed: (cardName, keywordsJoined) =>
-        `「${cardName}」のカードは、今のあなたに「${keywordsJoined}」というテーマを普段とは少し違う角度から静かに見つめるよう語りかけています。急いで結論を出すよりも、心にふと引っかかる感覚をそのまま確かめてみてください。`,
-      synthesisSingleUpright: (cardName, keywordsJoined) =>
-        `「${cardName}」のカードは、今のあなたに「${keywordsJoined}」という穏やかな光を当てています。すべての言葉を覚えようとせず、いちばん心に残った問いをひとつだけそっと持ち帰ってみてください。`,
       nextActionsAria: '次の操作',
       newReadingButton: '新しいリーディング',
       goHomeButton: '最初の画面へ',
