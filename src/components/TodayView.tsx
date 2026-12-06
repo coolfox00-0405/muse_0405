@@ -551,7 +551,7 @@ export function TodayView({
                     <button
                       type="button"
                       onClick={onStartShuffle}
-                      className="w-full max-w-[332px] sm:max-w-[300px] mx-auto min-h-[46px] sm:min-h-[46px] [@media(max-height:700px)]:min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#777B61] hover:bg-[#646850] active:scale-[0.995] text-[#FFFCF6] text-[14.5px] sm:text-[15px] font-medium shadow-xs transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#777B61] whitespace-nowrap cursor-pointer"
+                      className="w-full max-w-[294px] sm:max-w-[300px] mx-auto min-h-[46px] sm:min-h-[46px] [@media(max-height:700px)]:min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#777B61] hover:bg-[#646850] active:scale-[0.995] text-[#FFFCF6] text-[14.5px] sm:text-[15px] font-medium shadow-xs transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#777B61] whitespace-nowrap cursor-pointer"
                     >
                       <Shuffle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{t.today.shuffleButton}</span>
