@@ -12,6 +12,7 @@ interface CardShuffleSpreadProps {
   phase: Exclude<DrawPhase, 'revealed'>;
   spreadCards: TarotCard[];
   selectedCards?: TarotCard[];
+  disabled?: boolean;
   onStartShuffle: () => void;
   onSelectCard: (card: TarotCard) => void;
 }
@@ -23,6 +24,7 @@ export function CardShuffleSpread({
   phase,
   spreadCards,
   selectedCards = [],
+  disabled = false,
   onStartShuffle,
   onSelectCard,
 }: CardShuffleSpreadProps) {
@@ -47,6 +49,22 @@ export function CardShuffleSpread({
   }, [cardsToRender]);
 
   if (phase === 'idle') {
+    if (disabled) {
+      return (
+        <div className="relative w-full max-w-[540px] h-[156px] sm:h-[196px] mx-auto flex items-center justify-center select-none">
+          <div className="relative w-[114px] sm:w-[144px] aspect-[3/4] rounded-[12px] overflow-hidden opacity-90 shadow-[0_6px_18px_-10px_rgba(52,49,45,0.16)]">
+            <img
+              src={TAROT_CARD_BACK_IMAGE}
+              alt={t.cardFlip.backImageAlt}
+              referrerPolicy="no-referrer"
+              decoding="async"
+              className="w-full h-full object-contain pointer-events-none"
+            />
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="relative w-full max-w-[540px] h-[180px] sm:h-[224px] mx-auto flex items-center justify-center select-none">
         <button

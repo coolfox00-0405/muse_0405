@@ -1,4 +1,4 @@
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Sunrise, Moon } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import {
   ReminderSettingsController,
@@ -40,6 +40,47 @@ export function AboutView({ onOpenEncyclopedia, reminder }: AboutViewProps) {
         </p>
         <p className="text-[15px] leading-[1.8] text-[#34312D]/85">
           {t.about.introBody}
+        </p>
+      </div>
+
+      <div className="bg-[#FFFCF6] border border-[#E7E0D5] rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-2">
+          <h2 className="font-serif text-xl font-medium text-[#34312D]">
+            {t.about.dailyRhythmTitle}
+          </h2>
+          <p className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[#34312D]/85 whitespace-pre-line break-keep">
+            {t.about.dailyRhythmLead}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <div className="rounded-xl bg-[#FAF7EF] border border-[#E7E0D5]/80 p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#8B816C]">
+              <Sunrise className="w-4 h-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+              <h3 className="font-serif text-base font-medium text-[#34312D]">
+                {t.today.dailyMoments.morningTitle}
+              </h3>
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#6B645C] break-keep">
+              {t.today.dailyMoments.morningDesc}
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#FAF7EF] border border-[#E7E0D5]/80 p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#777B61]">
+              <Moon className="w-4 h-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+              <h3 className="font-serif text-base font-medium text-[#34312D]">
+                {t.today.dailyMoments.afternoonTitle}
+              </h3>
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#6B645C] break-keep">
+              {t.today.dailyMoments.afternoonDesc}
+            </p>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-[13px] leading-relaxed text-[#827B72] border-t border-[#E7E0D5]/80 pt-4 break-keep">
+          {t.about.dailyRhythmFootnote}
         </p>
       </div>
 

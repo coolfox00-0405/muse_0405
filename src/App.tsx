@@ -1,9 +1,10 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Sparkles, BookOpen, Compass, Info, Bell } from 'lucide-react';
 import { ActiveTab, DeckMode, TarotCard } from './types/reflection';
-import { FULL_TAROT_DECK, MAJOR_ARCANA_DECK } from './data/cards';
+import { FULL_TAROT_DECK, MAJOR_ARCANA_DECK, getCardById } from './data/cards';
 import { getUnbiasedRandomInt, shuffleUniqueSpread } from './utils/deckShuffle';
 import { useReflections } from './hooks/useReflections';
+import { DailyReadingEntry, MAX_DAILY_READINGS, useDailyReadings } from './hooks/useDailyReadings';
 import { useReminderSettings } from './hooks/useReminderSettings';
 import { TodayView } from './components/TodayView';
 import { JournalView } from './components/JournalView';
@@ -79,6 +80,14 @@ export default function App() {
     deleteReflection,
     importReflections,
   } = useReflections(language);
+
+  const {
+    todayEntries,
+    remainingCount,
+    nextMoment,
+    syncDateIfNeeded,
+    recordCompletedReading,
+  } = useDailyReadings();
 
   const handleOpenTodayFromReminder = useCallback(() => {
     setActiveTab('today');
@@ -194,6 +203,12 @@ export default function App() {
   }, []);
 
   const handleStartShuffle = useCallback(() => {
+    const freshDaily = syncDateIfNeeded();
+    if (freshDaily.entries.length >= MAX_DAILY_READINGS) {
+      setDrawPhase('idle');
+      return;
+    }
+
     if (shuffleTimerRef.current !== null) {
       window.clearTimeout(shuffleTimerRef.current);
     }
@@ -224,7 +239,7 @@ export default function App() {
       setDrawPhase('selecting');
       shuffleTimerRef.current = null;
     }, 900);
-  }, [deckMode, performUniqueShuffle, scrollTarget]);
+  }, [deckMode, performUniqueShuffle, scrollTarget, syncDateIfNeeded]);
 
   const handleSelectCard = useCallback(
     (card: TarotCard) => {
@@ -253,11 +268,26 @@ export default function App() {
       drawnHistoryRef.current[deckMode].add(card.id);
 
       if (next.length >= drawCount) {
+        recordCompletedReading({
+          sessionId: readingSessionId,
+          cards: next,
+          orientations: nextOrientations,
+          deckMode,
+          drawCount,
+        });
         setDrawPhase('revealed');
         scrollTarget();
       }
     },
-    [drawPhase, drawCount, deckMode, allowReversed, scrollTarget]
+    [
+      drawPhase,
+      drawCount,
+      deckMode,
+      allowReversed,
+      scrollTarget,
+      recordCompletedReading,
+      readingSessionId,
+    ]
   );
 
   const resetActiveReadingState = useCallback(() => {
@@ -294,6 +324,34 @@ export default function App() {
     }
     handleGoHome();
   }, [activeTab, drawPhase, handleGoHome, scrollTarget]);
+
+  const handleRevisitDailyReading = useCallback(
+    (entry: DailyReadingEntry) => {
+      const resolvedCards = entry.cardIds
+        .map((id) => getCardById(id))
+        .filter((card): card is TarotCard => Boolean(card));
+      if (resolvedCards.length === 0) return;
+
+      if (shuffleTimerRef.current !== null) {
+        window.clearTimeout(shuffleTimerRef.current);
+        shuffleTimerRef.current = null;
+      }
+
+      const resolvedOrientations = resolvedCards.map(
+        (_, idx) => entry.orientations[idx] ?? 'upright'
+      );
+
+      selectedCardsRef.current = resolvedCards;
+      selectedOrientationsRef.current = resolvedOrientations;
+      setSelectedCards(resolvedCards);
+      setSelectedOrientations(resolvedOrientations);
+      setReadingSessionId(entry.sessionId);
+      setDrawPhase('revealed');
+      setActiveTab('today');
+      scrollTarget();
+    },
+    [scrollTarget]
+  );
 
   const handleOpenEncyclopedia = useCallback((cardId?: string) => {
     setEncyclopediaCardId(cardId ?? null);
@@ -420,6 +478,10 @@ export default function App() {
             onSaveReflection={addReflection}
             onStartNewReading={handleStartNewReading}
             onGoHome={handleGoHome}
+            dailyEntries={todayEntries}
+            remainingReadingsCount={remainingCount}
+            nextMoment={nextMoment}
+            onRevisitDailyReading={handleRevisitDailyReading}
             savedRecordCount={records.length}
             onGoToJournal={(targetRecordId?: string) => {
               if (targetRecordId) {
