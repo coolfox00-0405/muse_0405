@@ -135,6 +135,12 @@ export interface UIMessages {
     dailyCompletedOpenNotes: string;
     finishTodayButton: string;
     dailyLimitRevealedHint: string;
+    completionPopupCloseAria: string;
+    completionPopupTitle: string;
+    completionPopupSubheading: string;
+    completionPopupBody: string;
+    completionPopupButton: string;
+    completionPopupFooter: string;
   };
   journal: {
     sectionAria: string;
@@ -508,7 +514,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       onboardingDismiss: '다시 보지 않기',
       onboardingBullets: [
         '• LUCIDA는 미래를 예언하지 않고, 카드를 통해 지금의 나를 돌아보는 자기성찰 도구입니다.',
-        '• 하루 두 번(아침의 나 · 오후의 나), 정해진 시간 없이 원하는 순간에 새로운 리딩을 시작할 수 있어요.',
+        '• 하루 두 번(아침, 오늘의 나 · 저녁, 오늘의 나), 정해진 시간 없이 원하는 순간에 새로운 리딩을 시작할 수 있어요.',
         '• 기록은 선택사항이며, 작성한 내용은 현재 브라우저에만 저장되므로 필요 시 인사이트 노트에서 JSON으로 백업할 수 있습니다.',
       ],
       heroSubtitle: 'NOW, LOOK WITHIN',
@@ -588,23 +594,22 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       noteErrorEmpty: '인사이트 노트에 남길 생각을 먼저 입력해 주세요.',
       noteSavedFeedback: '인사이트 노트에 저장되었습니다.',
       noteSaveErrorFallback: '기록을 저장하는 중 문제가 발생했습니다.',
-      dailyRhythmIntro:
-        '하루 두 번, 아침과 오후에 나를 만나는 시간.\n정해진 시간 없이 당신이 원하는 순간에 시작할 수 있어요.',
-      dailyGuideHeading: '아침과 오후, 하루 두 번의 안내',
+      dailyRhythmIntro: '하루의 시작과 하루의 끝에서 만나는 나',
+      dailyGuideHeading: '아침과 저녁, 하루 두 번의 안내',
       dailyGuideFootnote:
-        '오전과 오후의 정해진 시간은 없으며 원하는 순간에 하루 최대 두 번 새로운 리딩을 시작할 수 있어요. 셔플만 하는 것은 횟수에 포함되지 않으며, 두 번의 리딩을 마친 뒤에도 기존 리딩 다시 보기와 인사이트 노트 작성은 언제든 가능합니다.',
+        '정해진 시간 없이 원하는 순간에 하루 최대 두 번 새로운 리딩을 시작할 수 있어요. 셔플만 하는 것은 횟수에 포함되지 않으며, 두 번의 리딩을 마친 뒤에도 기존 리딩 다시 보기와 인사이트 노트 작성은 언제든 가능합니다.',
       dailyMoments: {
-        morningTitle: '아침의 나',
+        morningTitle: '아침, 오늘의 나',
         morningDesc: '오늘의 마음과 하루의 방향을 살펴보는 시간',
-        afternoonTitle: '오후의 나',
-        afternoonDesc: '하루를 지나온 마음과 지금의 나를 돌아보는 시간',
+        afternoonTitle: '저녁, 오늘의 나',
+        afternoonDesc: '하루를 돌아보며 마음에 남은 것을 발견하는 시간',
       },
       dailyMomentReadyLabel: (slot) =>
         slot === 'morning'
-          ? '아침의 나 · 원하는 순간 시작하기'
-          : '오후의 나 · 원하는 순간 시작하기',
+          ? '아침, 오늘의 나'
+          : '저녁, 오늘의 나',
       dailyDoneRevisitButton: (slot) =>
-        slot === 'morning' ? '아침의 나 다시 보기' : '오후의 나 다시 보기',
+        slot === 'morning' ? '아침, 오늘의 나 다시 보기' : '저녁, 오늘의 나 다시 보기',
       dailyCompletedTitle: '오늘의 만남을 잠시 마무리해요.',
       dailyCompletedBody: [
         '오늘 만난 메시지가 마음속에 어떤 여운으로 남는지 느껴보세요.',
@@ -616,6 +621,13 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       finishTodayButton: '오늘의 만남 마무리',
       dailyLimitRevealedHint:
         '오늘의 두 번의 만남을 모두 마쳤어요. 기존 리딩 다시 보기와 인사이트 노트 작성은 언제든 가능합니다.',
+      completionPopupCloseAria: '안내 닫기',
+      completionPopupTitle: '오늘의 만남을 마쳤어요',
+      completionPopupSubheading: '하루 두 번, 나를 만나는 루틴',
+      completionPopupBody:
+        '아침과 저녁, 나를 돌아보는 시간을 정해보세요.\n알림 기능을 활용하면 작은 성찰의 습관을 만드는 데 도움이 됩니다.',
+      completionPopupButton: '알림 설정하기',
+      completionPopupFooter: '오늘은 여기까지 · 다음 리딩은 내일',
     },
     journal: {
       sectionAria: '인사이트 노트',
@@ -816,10 +828,9 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       title: 'LUCIDA에 대하여',
       tagline: '내 안의 빛을 발견하는 시간.',
       introBody:
-        'LUCIDA는 미래를 예측하거나 운세를 단정하는 앱이 아니라, 타로 카드를 매개로 지금의 나를 돌아보는 자기성찰 도구입니다. 하루 두 번, 아침과 오후라는 두 번의 만남을 통해 분주한 일상 속에서도 나 자신을 차분히 바라볼 수 있도록 돕습니다.',
+        'LUCIDA는 미래를 예측하거나 운세를 단정하는 앱이 아니라, 타로 카드를 매개로 지금의 나를 돌아보는 자기성찰 도구입니다. 하루의 시작과 하루의 끝에서 두 번의 만남을 통해 분주한 일상 속에서도 나 자신을 차분히 바라볼 수 있도록 돕습니다.',
       dailyRhythmTitle: '하루 리딩 안내',
-      dailyRhythmLead:
-        '하루 두 번, 아침과 오후에 나를 만나는 시간.\n정해진 시간 없이 당신이 원하는 순간에 시작할 수 있어요.',
+      dailyRhythmLead: '하루의 시작과 하루의 끝에서 만나는 나',
       dailyRhythmFootnote:
         '하루 신규 리딩은 최대 두 번으로 제한되며, 두 번을 모두 사용하면 다음 날 새로운 리딩을 시작할 수 있습니다. 셔플만 하는 행위는 횟수에 포함되지 않으며, 기존 리딩 다시 보기와 인사이트 노트 작성은 언제든 가능합니다.',
       encyclopediaTitle: '78장 타로 카드 도감',
@@ -829,7 +840,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       howToTitle: '함께하는 방법',
       howToSteps: [
         '원하는 순간 잠시 숨을 고르고, 지금 마음속에 머무는 생각이나 질문을 떠올려 봅니다.',
-        '카드를 섞고 선택해 ‘나에게 온 메시지’와 질문을 천천히 읽어 봅니다. 아침의 나, 오후의 나로 하루 두 번 새로운 만남이 열립니다.',
+        '카드를 섞고 선택해 ‘나에게 온 메시지’와 질문을 천천히 읽어 봅니다. 아침과 저녁, 하루 두 번 새로운 만남이 열립니다.',
         '떠오른 생각이 있다면 인사이트 노트에 남겨 두고, 이미 만난 리딩을 다시 보거나 생각을 이어 적는 일은 언제든 가능합니다.',
       ],
       noticeReflectionTitle: '성찰 참고 안내',
@@ -1071,7 +1082,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       onboardingDismiss: "Don't show again",
       onboardingBullets: [
         '• LUCIDA does not predict the future—it offers a quiet mirror for self-reflection through tarot imagery.',
-        '• Enjoy up to two new readings a day (Morning Self & Afternoon Self), beginning whenever the moment feels right—with no fixed clock hours.',
+        '• Enjoy up to two new readings a day (Morning & Evening), beginning whenever the moment feels right—with no fixed clock hours.',
         '• Writing is always optional. Everything stays locally in your browser, and you can export a JSON backup anytime in Insight Notes.',
       ],
       heroSubtitle: 'NOW, LOOK WITHIN',
@@ -1151,23 +1162,20 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       noteErrorEmpty: 'Please write a thought before saving to your Insight Notes.',
       noteSavedFeedback: 'Saved to your Insight Notes.',
       noteSaveErrorFallback: 'Something went wrong while saving your note.',
-      dailyRhythmIntro:
-        'Twice a day—a morning and an afternoon moment to meet yourself.\nNo fixed clock hours; you can begin whenever the moment feels right.',
-      dailyGuideHeading: 'Morning & Afternoon Rhythm',
+      dailyRhythmIntro: 'Meeting yourself at the start and the close of the day',
+      dailyGuideHeading: 'Morning & Evening Rhythm',
       dailyGuideFootnote:
-        'There are no fixed AM/PM hours—you may start up to two new readings a day whenever you wish. Shuffling alone never counts toward the two readings, and revisiting previous readings or writing Insight Notes stays open anytime.',
+        'There are no fixed clock hours—you may start up to two new readings a day whenever you wish. Shuffling alone never counts toward the two readings, and revisiting previous readings or writing Insight Notes stays open anytime.',
       dailyMoments: {
-        morningTitle: 'Morning Self',
+        morningTitle: 'Morning, Today’s Self',
         morningDesc: 'A moment to check in with your heart and the direction of your day',
-        afternoonTitle: 'Afternoon Self',
-        afternoonDesc: 'A moment to look back on the day you walked through and meet yourself now',
+        afternoonTitle: 'Evening, Today’s Self',
+        afternoonDesc: 'A moment to look back on your day and notice what remains in your heart',
       },
       dailyMomentReadyLabel: (slot) =>
-        slot === 'morning'
-          ? 'Morning Self · Begin whenever you wish'
-          : 'Afternoon Self · Begin whenever you wish',
+        slot === 'morning' ? 'Morning, Today’s Self' : 'Evening, Today’s Self',
       dailyDoneRevisitButton: (slot) =>
-        slot === 'morning' ? 'Revisit Morning Reading' : 'Revisit Afternoon Reading',
+        slot === 'morning' ? 'Revisit Morning Reading' : 'Revisit Evening Reading',
       dailyCompletedTitle: 'Let us gently close today’s encounters.',
       dailyCompletedBody: [
         'Notice what quiet resonance today’s messages leave in your heart.',
@@ -1179,6 +1187,13 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       finishTodayButton: 'Close Today’s Encounter',
       dailyLimitRevealedHint:
         'You have completed both encounters for today. Revisiting existing readings and writing Insight Notes remain open anytime.',
+      completionPopupCloseAria: 'Close notice',
+      completionPopupTitle: 'Today’s encounters are complete',
+      completionPopupSubheading: 'A twice-daily routine to meet yourself',
+      completionPopupBody:
+        'Try setting aside quiet moments in the morning and evening to look inward.\nReminders can gently support building a small habit of reflection.',
+      completionPopupButton: 'Set Reminders',
+      completionPopupFooter: 'Enough for today · Next reading opens tomorrow',
     },
     journal: {
       sectionAria: 'Insight Notes',
@@ -1384,10 +1399,9 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       title: 'About LUCIDA',
       tagline: 'A quiet moment to discover the light within.',
       introBody:
-        'LUCIDA is not a fortune-telling app or an oracle that decides your future. It is a calm self-reflection space that uses tarot symbolism as a mirror for how you feel today, offering two unhurried moments each day—morning and afternoon—whenever you choose to pause.',
+        'LUCIDA is not a fortune-telling app or an oracle that decides your future. It is a calm self-reflection space that uses tarot symbolism as a mirror for how you feel today, offering two unhurried moments at the start and close of your day.',
       dailyRhythmTitle: 'Daily Reading Guide',
-      dailyRhythmLead:
-        'Twice a day—a morning and an afternoon moment to meet yourself.\nNo fixed clock hours; you can begin whenever the moment feels right.',
+      dailyRhythmLead: 'Meeting yourself at the start and the close of the day',
       dailyRhythmFootnote:
         'Up to two new readings are available each day, and once both are used, new readings open again the next day. Shuffling alone never counts toward your daily readings, and revisiting saved readings or writing Insight Notes is always available.',
       encyclopediaTitle: '78-Card Tarot Archive',
@@ -1397,7 +1411,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       howToTitle: 'How to Spend Time Here',
       howToSteps: [
         'Take a slow breath whenever the moment feels right and notice a question or feeling present with you.',
-        'Shuffle the deck, choose a card, and read its reflection and open question without rushing—with Morning Self and Afternoon Self available each day.',
+        'Shuffle the deck, choose a card, and read its reflection and open question without rushing—with Morning and Evening readings available each day.',
         'Keep a line in Insight Notes whenever you feel moved; revisiting existing readings and adding notes remains open anytime.',
       ],
       noticeReflectionTitle: 'A Gentle Note on Reflection',
@@ -1638,7 +1652,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       onboardingDismiss: '今後表示しない',
       onboardingBullets: [
         '• LUCIDAは未来を当てたり運勢を決めつけたりせず、カードを通して今の自分を見つめ直す内省のツールです。',
-        '• 1日2回（朝の私・午後の私）、決まった時刻にとらわれず自分の好きな瞬間に新しいリーディングを始められます。',
+        '• 1日2回（朝・夜）、決まった時刻にとらわれず自分の好きな瞬間に新しいリーディングを始められます。',
         '• 記録は任意で、書いた内容は現在のブラウザにのみ保存されます。必要なときはインサイトノートからJSONでバックアップできます。',
       ],
       heroSubtitle: 'NOW, LOOK WITHIN',
@@ -1718,23 +1732,20 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       noteErrorEmpty: '保存する前に、浮かんだ想いを入力してください。',
       noteSavedFeedback: 'インサイトノートに保存されました。',
       noteSaveErrorFallback: '記録の保存中に問題が発生しました。',
-      dailyRhythmIntro:
-        '1日2回、朝と午後に自分と出会う時間。\n決まった時刻はなく、あなたが望む瞬間にいつでも始められます。',
-      dailyGuideHeading: '朝と午後、1日2回のご案内',
+      dailyRhythmIntro: '一日の始まりと終わりに、自分と出会う時間',
+      dailyGuideHeading: '朝と夜、1日2回のご案内',
       dailyGuideFootnote:
-        '午前・午後の決まった時刻はなく、望む瞬間に1日2回まで新しいリーディングを始められます。シャッフルだけは回数に含まれず、2回を終えたあとも既存のリーディングの見直しやインサイトノートの記入はいつでも可能です。',
+        '決まった時刻はなく、望む瞬間に1日2回まで新しいリーディングを始められます。シャッフルだけは回数に含まれず、2回を終えたあとも既存のリーディングの見直しやインサイトノートの記入はいつでも可能です。',
       dailyMoments: {
-        morningTitle: '朝の私',
+        morningTitle: '朝、今日の私',
         morningDesc: '今日の心と一日の方向を見つめる時間',
-        afternoonTitle: '午後の私',
-        afternoonDesc: '一日を過ごしてきた心と今の自分を見つめ直す時間',
+        afternoonTitle: '夜、今日の私',
+        afternoonDesc: '一日を振り返り、心に残ったものを発見する時間',
       },
       dailyMomentReadyLabel: (slot) =>
-        slot === 'morning'
-          ? '朝の私 · 好きな瞬間に始める'
-          : '午後の私 · 好きな瞬間に始める',
+        slot === 'morning' ? '朝、今日の私' : '夜、今日の私',
       dailyDoneRevisitButton: (slot) =>
-        slot === 'morning' ? '朝のリーディングを見直す' : '午後のリーディングを見直す',
+        slot === 'morning' ? '朝のリーディングを見直す' : '夜のリーディングを見直す',
       dailyCompletedTitle: '今日の出会いを、ここでそっと締めくくりましょう。',
       dailyCompletedBody: [
         '今日出会ったメッセージが、心のなかにどんな余韻として残っているか感じてみてください。',
@@ -1746,6 +1757,13 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       finishTodayButton: '今日の出会いを締めくくる',
       dailyLimitRevealedHint:
         '今日の2回の出会いを終えました。既存のリーディングの見直しやインサイトノートの記入はいつでも可能です。',
+      completionPopupCloseAria: '案内を閉じる',
+      completionPopupTitle: '今日の出会いを終えました',
+      completionPopupSubheading: '1日2回、自分と出会うルーティン',
+      completionPopupBody:
+        '朝と夜、自分を見つめ直す時間を決めてみてください。\n通知機能を活用すると、小さな内省の習慣を育む助けになります。',
+      completionPopupButton: '通知を設定する',
+      completionPopupFooter: '今日はここまで · 次のリーディングは明日',
     },
     journal: {
       sectionAria: 'インサイトノート',
@@ -1948,10 +1966,9 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       title: 'LUCIDAについて',
       tagline: '内なる光に出会う、静かな時間。',
       introBody:
-        'LUCIDAは未来を予言したり運勢を断定したりするアプリではなく、タロットカードを鏡として今の自分を見つめ直すための内省ツールです。1日2回、朝と午後というふたつの節目を通じて、忙しい日々のなかでも静かに自分と向き合える時間を届けます。',
+        'LUCIDAは未来を予言したり運勢を断定したりするアプリではなく、タロットカードを鏡として今の自分を見つめ直すための内省ツールです。一日の始まりと終わりというふたつの節目を通じて、忙しい日々のなかでも静かに自分と向き合える時間を届けます。',
       dailyRhythmTitle: '1日のリーディングについて',
-      dailyRhythmLead:
-        '1日2回、朝と午後に自分と出会う時間。\n決まった時刻はなく、あなたが望む瞬間にいつでも始められます。',
+      dailyRhythmLead: '一日の始まりと終わりに、自分と出会う時間',
       dailyRhythmFootnote:
         '1日の新規リーディングは最大2回までとなっており、2回すべて終えた場合は翌日からまた新しいリーディングを始められます。シャッフルするだけでは回数に含まれず、既存のリーディングの見直しやインサイトノートの記入はいつでも可能です。',
       encyclopediaTitle: '78枚のタロットカード図鑑',
@@ -1961,7 +1978,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       howToTitle: 'LUCIDAとの向き合い方',
       howToSteps: [
         'ひと呼吸おいて、今心の中にある気持ちや問いかけをそっと浮かべてみます。',
-        'カードを混ぜて選び、「私へ届いたメッセージ」と問いを急がず読んでみます。朝の私・午後の私として1日2回の新しい出会いがひらかれます。',
+        'カードを混ぜて選び、「私へ届いたメッセージ」と問いを急がず読んでみます。朝・夜として1日2回の新しい出会いがひらかれます。',
         '浮かんだことがあればインサイトノートに書き留め、見返したり書き足したりすることはいつでも可能です。',
       ],
       noticeReflectionTitle: '内省に関するご案内',

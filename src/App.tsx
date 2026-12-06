@@ -15,6 +15,7 @@ import { DeckEncyclopediaModal } from './components/DeckEncyclopediaModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { ReminderModal } from './components/ReminderModal';
+import { DailyCompletionModal } from './components/DailyCompletionModal';
 import { useLanguage } from './i18n/LanguageContext';
 
 export type ReadingDrawCount = 1 | 3;
@@ -67,7 +68,9 @@ export default function App() {
   const [encyclopediaOpen, setEncyclopediaOpen] = useState(false);
   const [encyclopediaCardId, setEncyclopediaCardId] = useState<string | null>(null);
   const [reminderModalOpen, setReminderModalOpen] = useState(false);
+  const [completionModalOpen, setCompletionModalOpen] = useState(false);
   const shuffleTimerRef = useRef<number | null>(null);
+  const completionModalTimerRef = useRef<number | null>(null);
 
   const {
     records,
@@ -84,14 +87,15 @@ export default function App() {
   const {
     todayEntries,
     remainingCount,
-    nextMoment,
     syncDateIfNeeded,
     recordCompletedReading,
+    markCompletionPopupShown,
   } = useDailyReadings();
 
   const handleOpenTodayFromReminder = useCallback(() => {
     setActiveTab('today');
     setEncyclopediaOpen(false);
+    setCompletionModalOpen(false);
     setReminderModalOpen(false);
     if (typeof window !== 'undefined' && window.scrollY > 24) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -131,6 +135,9 @@ export default function App() {
     return () => {
       if (shuffleTimerRef.current !== null) {
         window.clearTimeout(shuffleTimerRef.current);
+      }
+      if (completionModalTimerRef.current !== null) {
+        window.clearTimeout(completionModalTimerRef.current);
       }
     };
   }, []);
@@ -268,7 +275,7 @@ export default function App() {
       drawnHistoryRef.current[deckMode].add(card.id);
 
       if (next.length >= drawCount) {
-        recordCompletedReading({
+        const { reachedDailyCompletion } = recordCompletedReading({
           sessionId: readingSessionId,
           cards: next,
           orientations: nextOrientations,
@@ -277,6 +284,16 @@ export default function App() {
         });
         setDrawPhase('revealed');
         scrollTarget();
+        if (reachedDailyCompletion) {
+          if (completionModalTimerRef.current !== null) {
+            window.clearTimeout(completionModalTimerRef.current);
+          }
+          completionModalTimerRef.current = window.setTimeout(() => {
+            markCompletionPopupShown();
+            setCompletionModalOpen(true);
+            completionModalTimerRef.current = null;
+          }, 850);
+        }
       }
     },
     [
@@ -286,6 +303,7 @@ export default function App() {
       allowReversed,
       scrollTarget,
       recordCompletedReading,
+      markCompletionPopupShown,
       readingSessionId,
     ]
   );
@@ -294,6 +312,10 @@ export default function App() {
     if (shuffleTimerRef.current !== null) {
       window.clearTimeout(shuffleTimerRef.current);
       shuffleTimerRef.current = null;
+    }
+    if (completionModalTimerRef.current !== null) {
+      window.clearTimeout(completionModalTimerRef.current);
+      completionModalTimerRef.current = null;
     }
     selectedCardsRef.current = [];
     selectedOrientationsRef.current = [];
@@ -480,7 +502,6 @@ export default function App() {
             onGoHome={handleGoHome}
             dailyEntries={todayEntries}
             remainingReadingsCount={remainingCount}
-            nextMoment={nextMoment}
             onRevisitDailyReading={handleRevisitDailyReading}
             savedRecordCount={records.length}
             onGoToJournal={(targetRecordId?: string) => {
@@ -588,6 +609,19 @@ export default function App() {
         isOpen={reminderModalOpen}
         onClose={() => setReminderModalOpen(false)}
         reminder={reminder}
+      />
+
+      <DailyCompletionModal
+        isOpen={completionModalOpen}
+        onClose={() => {
+          setCompletionModalOpen(false);
+          markCompletionPopupShown();
+        }}
+        onOpenReminderSettings={() => {
+          setCompletionModalOpen(false);
+          markCompletionPopupShown();
+          setReminderModalOpen(true);
+        }}
       />
     </div>
   );

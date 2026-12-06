@@ -31,7 +31,7 @@ import type { ReadingDrawCount } from '../App';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedCard } from '../i18n/cardHelpers';
 import { generateOverallSynthesis } from '../utils/readingSynthesis';
-import type { DailyMomentSlot, DailyReadingEntry } from '../hooks/useDailyReadings';
+import type { DailyReadingEntry } from '../hooks/useDailyReadings';
 
 const ONBOARDING_KEY = 'lucida_onboarding_dismissed';
 
@@ -70,7 +70,6 @@ interface TodayViewProps {
   onGoHome: () => void;
   dailyEntries: DailyReadingEntry[];
   remainingReadingsCount: number;
-  nextMoment: DailyMomentSlot | null;
   onRevisitDailyReading: (entry: DailyReadingEntry) => void;
   savedRecordCount?: number;
   onGoToJournal: (targetRecordId?: string) => void;
@@ -97,7 +96,6 @@ export function TodayView({
   onGoHome,
   dailyEntries,
   remainingReadingsCount,
-  nextMoment,
   onRevisitDailyReading,
   savedRecordCount = 0,
   onGoToJournal,
@@ -349,7 +347,7 @@ export function TodayView({
             <header
               className={
                 isIdle
-                  ? 'mb-3.5 [@media(max-height:700px)]:mb-2.5 [@media(max-height:620px)]:mb-1.5 sm:mb-6'
+                  ? 'mb-[clamp(1.125rem,3.2vh,2rem)] [@media(max-height:700px)]:mb-3.5 [@media(max-height:620px)]:mb-2 sm:mb-7'
                   : 'mb-2.5 sm:mb-4'
               }
             >
@@ -358,7 +356,7 @@ export function TodayView({
                   LUCIDA
                 </p>
               )}
-              <div className="space-y-1.5 sm:space-y-2">
+              <div className="space-y-1.5 sm:space-y-2.5">
                 <h1 className="font-serif text-[27px] sm:text-4xl font-medium text-[#34312D] leading-tight sm:leading-normal">
                   {t.today.heroTitle}
                 </h1>
@@ -366,7 +364,7 @@ export function TodayView({
                   {t.today.heroLead}
                 </p>
                 {isIdle && (
-                  <p className="text-[12px] sm:text-[13.5px] leading-[1.58] text-[#7A736A]/90 max-w-md mx-auto whitespace-pre-line pt-0.5 break-keep">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-relaxed text-[#7A736A]/90 max-w-md mx-auto break-keep">
                     {t.today.dailyRhythmIntro}
                   </p>
                 )}
@@ -388,7 +386,7 @@ export function TodayView({
               id="reading-setup-controls"
               className={`w-full max-w-md scroll-mt-24 ${
                 isIdle
-                  ? 'mt-3.5 [@media(max-height:700px)]:mt-2.5 [@media(max-height:620px)]:mt-1.5 sm:mt-6'
+                  ? 'mt-[clamp(1.125rem,3.2vh,2rem)] [@media(max-height:700px)]:mt-3.5 [@media(max-height:620px)]:mt-2 sm:mt-7'
                   : 'mt-2.5 sm:mt-5 space-y-2'
               }`}
             >
@@ -545,44 +543,11 @@ export function TodayView({
                     </div>
                   </div>
 
-                  <div className="mt-3 [@media(max-height:700px)]:mt-2 sm:mt-5 flex items-center justify-center gap-2.5 text-[11.5px] sm:text-xs text-[#7A736A]">
-                    <span
-                      className={`inline-flex items-center gap-1 ${
-                        dailyEntries.some((e) => e.slot === 'morning')
-                          ? 'text-[#827B72]'
-                          : nextMoment === 'morning'
-                          ? 'text-[#34312D] font-medium'
-                          : 'text-[#827B72]'
-                      }`}
-                    >
-                      <Sunrise className="w-3.5 h-3.5 text-[#8B816C]" aria-hidden="true" />
-                      <span>{t.today.dailyMoments.morningTitle}</span>
-                      {dailyEntries.some((e) => e.slot === 'morning') && (
-                        <Check className="w-3 h-3 text-[#777B61]" aria-hidden="true" />
-                      )}
-                    </span>
-                    <span aria-hidden="true" className="text-[#C8BFA8]">
-                      ·
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 ${
-                        nextMoment === 'afternoon'
-                          ? 'text-[#34312D] font-medium'
-                          : 'text-[#827B72]'
-                      }`}
-                    >
-                      <Moon className="w-3.5 h-3.5 text-[#777B61]" aria-hidden="true" />
-                      <span>{t.today.dailyMoments.afternoonTitle}</span>
-                    </span>
-                  </div>
-
-                  <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-[14.5px] leading-snug sm:leading-relaxed text-[#34312D]/85">
-                    {nextMoment
-                      ? t.today.dailyMomentReadyLabel(nextMoment)
-                      : t.today.idlePrompt}
+                  <p className="mt-[clamp(1.125rem,2.8vh,1.75rem)] [@media(max-height:700px)]:mt-3.5 [@media(max-height:620px)]:mt-2 sm:mt-6 text-[13.5px] sm:text-[15px] leading-snug sm:leading-relaxed text-[#34312D]/85">
+                    {t.today.idlePrompt}
                   </p>
 
-                  <div className="mt-2.5 [@media(max-height:700px)]:mt-2 sm:mt-3.5">
+                  <div className="mt-[clamp(0.75rem,2vh,1rem)] [@media(max-height:700px)]:mt-2.5 [@media(max-height:620px)]:mt-1.5 sm:mt-3.5">
                     <button
                       type="button"
                       onClick={onStartShuffle}
@@ -593,7 +558,7 @@ export function TodayView({
                     </button>
                   </div>
 
-                  <p className="mt-2 sm:mt-3 text-xs leading-relaxed text-[#827B72]">
+                  <p className="mt-[clamp(0.625rem,1.6vh,0.875rem)] [@media(max-height:700px)]:mt-2 sm:mt-3 text-xs leading-relaxed text-[#827B72]">
                     {t.today.idleSubHint}
                   </p>
 
