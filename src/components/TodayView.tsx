@@ -48,7 +48,7 @@ interface TodayViewProps {
   spreadCards: TarotCard[];
   selectedCards: TarotCard[];
   selectedOrientations: ('upright' | 'reversed')[];
-  onStartShuffle: () => void;
+  onStartShuffle: () => boolean | void;
   onSelectCard: (card: TarotCard) => void;
   onSyncAttempts: (
     payload: ReadingSyncPayload
@@ -313,8 +313,10 @@ export function TodayView({
   };
 
   const handleReshuffle = () => {
-    resetReadingTransientState();
-    onStartShuffle();
+    const started = onStartShuffle();
+    if (started !== false) {
+      resetReadingTransientState();
+    }
   };
 
   const handleStartNewReadingClick = () => {
@@ -376,7 +378,6 @@ export function TodayView({
                 phase={phase === 'revealed' ? 'idle' : phase}
                 spreadCards={spreadCards}
                 selectedCards={selectedCards}
-                disabled={isIdle && remainingReadingsCount === 0}
                 onStartShuffle={onStartShuffle}
                 onSelectCard={onSelectCard}
               />
@@ -390,61 +391,7 @@ export function TodayView({
                   : 'mt-2.5 sm:mt-5 space-y-2'
               }`}
             >
-              {isIdle && remainingReadingsCount === 0 && (
-                <div className="rounded-2xl bg-[#FFFCF6] border border-[#E5DED1] px-5 py-6 sm:px-7 sm:py-7 text-center space-y-4">
-                  <div
-                    aria-hidden="true"
-                    className="inline-flex items-center justify-center gap-2.5 text-[#8B816C]"
-                  >
-                    <Sunrise className="w-4 h-4" strokeWidth={1.6} />
-                    <span className="w-4 h-px bg-[#D8CFC0]" />
-                    <Moon className="w-4 h-4" strokeWidth={1.6} />
-                  </div>
-
-                  <div className="space-y-3">
-                    <h2 className="font-serif text-[20px] sm:text-[22px] font-medium text-[#34312D] leading-snug break-keep">
-                      {t.today.dailyCompletedTitle}
-                    </h2>
-                    <div className="space-y-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.75] text-[#5E574E] max-w-sm mx-auto break-keep">
-                      <p>{t.today.dailyCompletedBody[0]}</p>
-                      <p>{t.today.dailyCompletedBody[1]}</p>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-[#E5DED1]/80 pt-4 space-y-3">
-                    <p className="text-xs leading-relaxed text-[#827B72] break-keep">
-                      {t.today.dailyCompletedNoteHint}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-2">
-                      {dailyEntries.map((entry) => (
-                        <button
-                          key={entry.sessionId}
-                          type="button"
-                          onClick={() => onRevisitDailyReading(entry)}
-                          className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5DED1] bg-[#FAF7EF] hover:bg-[#E5DED1]/45 text-xs font-medium text-[#5E574E] hover:text-[#34312D] transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          {entry.slot === 'morning' ? (
-                            <Sunrise className="w-3.5 h-3.5 text-[#8B816C]" aria-hidden="true" />
-                          ) : (
-                            <Moon className="w-3.5 h-3.5 text-[#777B61]" aria-hidden="true" />
-                          )}
-                          <span>{t.today.dailyDoneRevisitButton(entry.slot)}</span>
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => onGoToJournal()}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#777B61] hover:bg-[#646850] text-[#FFFCF6] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{t.today.dailyCompletedOpenNotes}</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {isIdle && remainingReadingsCount > 0 && (
+              {isIdle && (
                 <>
                   <div className="flex flex-col items-center gap-2 [@media(max-height:620px)]:gap-1.5 sm:gap-2.5">
                     <div

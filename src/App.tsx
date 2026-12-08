@@ -76,7 +76,6 @@ export default function App() {
   const [completionPopupSlot, setCompletionPopupSlot] =
     useState<DailyMomentSlot | null>(null);
   const shuffleTimerRef = useRef<number | null>(null);
-  const completionModalTimerRef = useRef<number | null>(null);
 
   const {
     records,
@@ -141,9 +140,6 @@ export default function App() {
     return () => {
       if (shuffleTimerRef.current !== null) {
         window.clearTimeout(shuffleTimerRef.current);
-      }
-      if (completionModalTimerRef.current !== null) {
-        window.clearTimeout(completionModalTimerRef.current);
       }
     };
   }, []);
@@ -215,11 +211,18 @@ export default function App() {
     });
   }, []);
 
-  const handleStartShuffle = useCallback(() => {
+  const handleStartShuffle = useCallback((): boolean => {
     const freshDaily = syncDateIfNeeded();
     if (freshDaily.entries.length >= MAX_DAILY_READINGS) {
-      setDrawPhase('idle');
-      return;
+      markCompletionPopupShown('afternoon');
+      setCompletionPopupSlot('afternoon');
+      return false;
+    }
+
+    if (freshDaily.entries.length === 1 && !freshDaily.morningPopupShown) {
+      markCompletionPopupShown('morning');
+      setCompletionPopupSlot('morning');
+      return false;
     }
 
     if (shuffleTimerRef.current !== null) {
@@ -243,7 +246,7 @@ export default function App() {
 
     if (prefersReducedMotion) {
       setDrawPhase('selecting');
-      return;
+      return true;
     }
 
     setDrawPhase('shuffling');
@@ -252,7 +255,15 @@ export default function App() {
       setDrawPhase('selecting');
       shuffleTimerRef.current = null;
     }, 900);
-  }, [deckMode, performUniqueShuffle, scrollTarget, syncDateIfNeeded]);
+
+    return true;
+  }, [
+    deckMode,
+    markCompletionPopupShown,
+    performUniqueShuffle,
+    scrollTarget,
+    syncDateIfNeeded,
+  ]);
 
   const handleSelectCard = useCallback(
     (card: TarotCard) => {
@@ -281,7 +292,7 @@ export default function App() {
       drawnHistoryRef.current[deckMode].add(card.id);
 
       if (next.length >= drawCount) {
-        const { popupToShow } = recordCompletedReading({
+        recordCompletedReading({
           sessionId: readingSessionId,
           cards: next,
           orientations: nextOrientations,
@@ -290,16 +301,6 @@ export default function App() {
         });
         setDrawPhase('revealed');
         scrollTarget();
-        if (popupToShow) {
-          if (completionModalTimerRef.current !== null) {
-            window.clearTimeout(completionModalTimerRef.current);
-          }
-          completionModalTimerRef.current = window.setTimeout(() => {
-            markCompletionPopupShown(popupToShow);
-            setCompletionPopupSlot(popupToShow);
-            completionModalTimerRef.current = null;
-          }, 850);
-        }
       }
     },
     [
@@ -309,7 +310,6 @@ export default function App() {
       allowReversed,
       scrollTarget,
       recordCompletedReading,
-      markCompletionPopupShown,
       readingSessionId,
     ]
   );
@@ -318,10 +318,6 @@ export default function App() {
     if (shuffleTimerRef.current !== null) {
       window.clearTimeout(shuffleTimerRef.current);
       shuffleTimerRef.current = null;
-    }
-    if (completionModalTimerRef.current !== null) {
-      window.clearTimeout(completionModalTimerRef.current);
-      completionModalTimerRef.current = null;
     }
     selectedCardsRef.current = [];
     selectedOrientationsRef.current = [];

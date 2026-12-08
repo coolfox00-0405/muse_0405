@@ -102,8 +102,18 @@ export function useDailyReadings() {
 
   const syncDateIfNeeded = useCallback((): DailyRitualStore => {
     const today = getLocalDateString();
-    if (store.date === today) {
-      return store;
+    const latest = readDailyStore();
+    if (latest.date === today) {
+      if (
+        store.date !== today ||
+        latest.entries.length !== store.entries.length ||
+        Boolean(latest.morningPopupShown) !== Boolean(store.morningPopupShown) ||
+        Boolean(latest.completionPopupShown) !==
+          Boolean(store.completionPopupShown)
+      ) {
+        setStore(latest);
+      }
+      return latest;
     }
     const fresh: DailyRitualStore = {
       date: today,
@@ -148,8 +158,11 @@ export function useDailyReadings() {
   const markCompletionPopupShown = useCallback((slot: DailyMomentSlot) => {
     const today = getLocalDateString();
     setStore((prev) => {
+      const latest = readDailyStore();
       const base =
-        prev.date === today
+        latest.date === today
+          ? latest
+          : prev.date === today
           ? prev
           : {
               date: today,
@@ -183,7 +196,7 @@ export function useDailyReadings() {
       orientations: ('upright' | 'reversed')[];
       deckMode: DeckMode;
       drawCount: 1 | 3;
-    }): { popupToShow: DailyMomentSlot | null } => {
+    }): void => {
       const today = getLocalDateString();
       const latest = readDailyStore();
       const baseEntries = latest.date === today ? latest.entries : [];
@@ -192,7 +205,7 @@ export function useDailyReadings() {
         baseEntries.some((e) => e.sessionId === params.sessionId) ||
         baseEntries.length >= MAX_DAILY_READINGS
       ) {
-        return { popupToShow: null };
+        return;
       }
 
       const slot: DailyMomentSlot =
@@ -208,12 +221,6 @@ export function useDailyReadings() {
       };
 
       const nextEntries = [...baseEntries, nextEntry];
-      let popupToShow: DailyMomentSlot | null = null;
-      if (slot === 'morning' && !latest.morningPopupShown) {
-        popupToShow = 'morning';
-      } else if (slot === 'afternoon' && !latest.completionPopupShown) {
-        popupToShow = 'afternoon';
-      }
 
       const nextStore: DailyRitualStore = {
         date: today,
@@ -223,8 +230,6 @@ export function useDailyReadings() {
       };
       persistDailyStore(nextStore);
       setStore(nextStore);
-
-      return { popupToShow };
     },
     []
   );

@@ -636,7 +636,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       completionPopupBody:
         '아침과 저녁, 나를 돌아보는 시간을 정해보세요. 알림 기능을 활용하면 작은 성찰의 습관을 만드는 데 도움이 됩니다.',
       completionPopupButton: '알림 설정하기',
-      completionPopupFooter: '오늘은 여기까지 · 다음 리딩은 내일',
+      completionPopupFooter: '내일 다시 만나요.',
     },
     journal: {
       sectionAria: '인사이트 노트',
@@ -1207,7 +1207,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       completionPopupBody:
         'Try setting aside quiet moments in the morning and evening to look inward. Reminders can gently support building a small habit of reflection.',
       completionPopupButton: 'Set Reminders',
-      completionPopupFooter: 'Enough for today · Next reading opens tomorrow',
+      completionPopupFooter: 'See you again tomorrow.',
     },
     journal: {
       sectionAria: 'Insight Notes',
@@ -1782,7 +1782,7 @@ export const UI_TRANSLATIONS: Record<Language, UIMessages> = {
       completionPopupBody:
         '朝と夜、自分を見つめ直す時間を決めてみてください。通知機能を活用すると、小さな内省の習慣を育む助けになります。',
       completionPopupButton: '通知を設定する',
-      completionPopupFooter: '今日はここまで · 次のリーディングは明日',
+      completionPopupFooter: 'また明日お会いしましょう。',
     },
     journal: {
       sectionAria: 'インサイトノート',
